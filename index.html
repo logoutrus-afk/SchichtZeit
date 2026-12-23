@@ -567,6 +567,40 @@ body.dark .dz-info{background:#1e2124;color:#e4e6ea}
 .set-body{overflow-y:auto;padding:12px 14px 4px;flex:1;-webkit-overflow-scrolling:touch}
 .set-sec{margin-bottom:12px}
 .set-sec-title{font-size:12.5px;font-weight:bold;letter-spacing:.6px;text-transform:uppercase;color:#6b7480;margin:4px 4px 8px}
+.hd-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #e3e8ef;font-size:13px}
+.hd-off{opacity:.5}
+.hol-greet{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25);cursor:pointer;overflow:hidden;animation:hgFade .3s ease}
+.hg-card{position:relative;z-index:1;background:#fff;color:#222;border-radius:20px;padding:24px 30px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);animation:hgPop .6s cubic-bezier(.2,1.4,.4,1);max-width:82%}
+.hg-emoji{font-size:58px;line-height:1;animation:hgBounce 1.2s ease-in-out infinite}
+.hg-title{font-size:22px;font-weight:bold;margin-top:8px}
+.hg-sub{font-size:13px;color:#6b7480;margin-top:4px}
+.hg-conf{position:absolute;top:-24px;width:9px;height:14px;border-radius:2px;animation-name:hgFall;animation-timing-function:linear;animation-fill-mode:both;pointer-events:none}
+@keyframes hgFall{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes hgPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes hgFade{from{opacity:0}to{opacity:1}}
+@keyframes hgBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+body.dark .hg-card{background:#25292d;color:#eee}
+body.dark .hg-sub{color:#9aa3ad}
+@media (prefers-reduced-motion: reduce){.hg-emoji,.hg-conf{animation:none}}
+.hd-list{max-height:170px;overflow-y:auto;margin-top:8px;border:1px solid #e3e8ef;border-radius:10px;padding:0 8px;background:#fff}
+.hd-row{padding:4px 0;font-size:12px;gap:6px}
+.hd-row button{padding:3px 8px;font-size:11.5px;border-radius:7px;width:auto;margin:0;flex-shrink:0}
+.hd-add{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.hd-add input{padding:6px 8px;font-size:13px;border-radius:8px;border:1px solid #cfd6df;flex:1;min-width:100px}
+.hd-add button{padding:6px 10px;font-size:13px;border-radius:8px;width:auto}
+.crgrid{display:grid;grid-template-columns:1fr 1fr}
+.crgrid .crow{padding:7px 9px;border-bottom:1px solid #e3e8ef;border-right:1px solid #e3e8ef}
+.crgrid .crow:nth-child(2n){border-right:none}
+.crgrid .crow.open{grid-column:1/-1;border-right:none}
+.crgrid .crow-top{gap:8px}
+.crgrid .csw{width:24px;height:24px;border-radius:7px}
+.crgrid .set-name{font-size:13px}
+.crgrid .creset{width:26px;height:26px;font-size:14px;border-radius:7px}
+.crgrid .cpal{gap:6px;margin-top:8px}
+.crgrid .cp-sw{width:26px;height:26px}
+.crgrid .cp-custom{width:44px;height:28px}
+body.dark .hd-list{background:#1e2124;border-color:#3a3f44}
+body.dark .crgrid .crow{border-color:#3a3f44}
 .set-card{background:#f6f8fb;border:1px solid #e3e8ef;border-radius:14px;overflow:hidden}
 .set-row{padding:12px 14px;border-bottom:1px solid #e3e8ef}
 .set-row:last-child{border-bottom:none}
@@ -789,6 +823,19 @@ body.dark .cp-lbl{color:#9aa3ad}
 <div class="set-head"><h3>&#x2699;&#xFE0F; Einstellungen</h3><span class="set-year" id="settingsYearDisplay"></span></div>
 <div class="set-body">
 <div class="set-sec">
+<div class="set-sec-title">&#x1F4C5; Feiertage</div>
+<div class="set-card">
+<div class="set-row"><div class="set-line"><div class="set-ic">&#x1F3DB;&#xFE0F;</div><div class="set-txt"><div class="set-name">Bundesland</div><div class="set-sub">Bestimmt die regionalen Feiertage</div></div></div>
+<div class="set-ctl"><select id="stateSelect" onchange="setState(this.value)"><option value="BW">Baden-W&uuml;rttemberg</option><option value="BY">Bayern</option><option value="BE">Berlin</option><option value="BB">Brandenburg</option><option value="HB">Bremen</option><option value="HH">Hamburg</option><option value="HE">Hessen</option><option value="MV">Mecklenburg-Vorpommern</option><option value="NI">Niedersachsen</option><option value="NW">Nordrhein-Westfalen</option><option value="RP">Rheinland-Pfalz</option><option value="SL">Saarland</option><option value="SN">Sachsen</option><option value="ST">Sachsen-Anhalt</option><option value="SH">Schleswig-Holstein</option><option value="TH">Th&uuml;ringen</option></select></div></div>
+<div class="set-row"><div class="set-line"><div class="set-ic" style="background:#fff3d6;">&#x1F389;</div><div class="set-txt"><div class="set-name">Feiertags-Gruß</div><div class="set-sub">Kurze Glückwünsche mit Animation am Feiertag</div></div></div>
+<div class="set-ctl" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><div class="seg" data-for="greetSelect"><button type="button" data-v="on">Ein</button><button type="button" data-v="off">Aus</button></div><button type="button" onclick="previewHolidayGreet()" style="width:auto;padding:6px 12px;font-size:13px;border-radius:8px;">Vorschau</button></div>
+<select id="greetSelect" style="display:none;"><option value="on">Ein</option><option value="off">Aus</option></select></div>
+<div class="set-row"><div class="set-txt"><div class="set-name">Feiertage verwalten</div><div class="set-sub">Eigene Feiertage hinzuf&uuml;gen, Standard-Feiertage ausblenden oder l&ouml;schen (z. B. betriebsfreie Tage)</div></div>
+<div class="set-ctl hd-add"><input type="date" id="hdDate"> <input type="text" id="hdName" placeholder="Bezeichnung" maxlength="40"> <button type="button" onclick="addCustomHoliday()">Hinzuf&uuml;gen</button></div>
+<div id="hdList" class="hd-list"></div></div>
+</div>
+</div>
+<div class="set-sec">
 <div class="set-sec-title">&#x1F4C5; Schicht &amp; Urlaub</div>
 <div class="set-card">
 <div class="set-row">
@@ -851,7 +898,7 @@ body.dark .cp-lbl{color:#9aa3ad}
 </div>
 <div class="set-sec">
 <div class="set-sec-title">&#x1F3A8; Farben</div>
-<div class="set-card" id="colorCard"></div>
+<div class="set-card crgrid" id="colorCard"></div>
 <button type="button" class="set-plans" id="colorResetAllBtn" style="background:#6c757d;">&#x21BA; Alle Farben zur&uuml;cksetzen</button>
 <div class="set-sub" style="margin:8px 4px 0;">Tippe auf einen Eintrag, um die Farbe zu &auml;ndern. Die Vorschau &auml;ndert sich sofort, gespeichert wird mit &bdquo;Speichern&ldquo;.</div>
 </div>
@@ -1319,6 +1366,8 @@ function openSettings(){
     document.getElementById('shiftSystemSelect').value=shiftSystem;
     document.getElementById('effectSelect').value=currentEffect;
     document.getElementById('ferienSelect').value=showFerien?'on':'off';
+    document.getElementById('stateSelect').value=getStateCode();renderHolidayManager();
+    document.getElementById('greetSelect').value=greetEnabled()?'on':'off';syncSeg();
     document.getElementById('soundSelect').value=soundOn?'on':'off';
     document.getElementById('zoomSelect').value=zoomOn?'on':'off';
     document.getElementById('layoutSelect').value=layoutPref;
@@ -1329,6 +1378,40 @@ function openSettings(){
     document.getElementById('settingsModal').classList.add('active');
 }
 function closeSettings(){document.getElementById('settingsModal').classList.remove('active');applyColors(userColors);}
+
+function greetEnabled(){try{return localStorage.getItem('schichtzeitGreet')!=='off';}catch(e){return true;}}
+function setGreet(v){try{localStorage.setItem('schichtzeitGreet',v);}catch(e){}if(v==='off'){var o=document.getElementById('holGreet');if(o)o.remove();}}
+function greetText(name){
+ if(/Weihnachten/.test(name))return 'Frohe Weihnachten!';
+ if(/Neujahr/.test(name))return 'Frohes neues Jahr!';
+ if(/Ostersonntag|Ostermontag/.test(name))return 'Frohe Ostern!';
+ if(/Pfingst/.test(name))return 'Frohe Pfingsten!';
+ if(/Karfreitag/.test(name))return 'Ruhige Feiertage!';
+ return 'Sch\u00F6nen Feiertag!';
+}
+function showHolidayGreet(h){
+ if(document.getElementById('holGreet'))return;
+ var o=document.createElement('div');o.id='holGreet';o.className='hol-greet';
+ o.innerHTML='<div class="hg-card"><div class="hg-emoji">'+getHolidayIcon(h.name)+'</div><div class="hg-title">'+greetText(h.name)+'</div><div class="hg-sub">'+esc(h.name)+'</div></div>';
+ document.body.appendChild(o);
+ o.addEventListener('click',function(){o.remove();});
+ var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reduce){var cols=['#f7c948','#e8504a','#4aa3f0','#5cc47a','#c86bdc','#ff8c42'];
+  for(var i=0;i<70;i++){var c=document.createElement('span');c.className='hg-conf';c.style.left=(Math.random()*100)+'%';c.style.background=cols[i%cols.length];c.style.animationDelay=(Math.random()*0.9)+'s';c.style.animationDuration=(2.4+Math.random()*1.6)+'s';o.appendChild(c);}}
+ setTimeout(function(){if(o.parentNode)o.parentNode.removeChild(o);},7000);
+}
+function previewHolidayGreet(){showHolidayGreet({name:'Weihnachten'});}
+function checkHolidayGreeting(){
+ if(!greetEnabled())return;
+ var now=new Date(),k=formatDateKey(now);
+ var h=getHolidayList(now.getFullYear()).filter(function(x){return x.key===k;})[0];
+ if(!h)return;
+ var seen=getJSON('schichtzeitGreeted',[]);
+ if(seen.indexOf(k)>=0)return;
+ seen.push(k);setJSON('schichtzeitGreeted',seen.slice(-60));
+ showHolidayGreet(h);
+}
+window.setState=setState;window.hdHide=hdHide;window.hdRestore=hdRestore;window.hdDelete=hdDelete;window.addCustomHoliday=addCustomHoliday;window.previewHolidayGreet=previewHolidayGreet;
 function saveSettings(){
     var y=currentDate.getFullYear();
     var q=parseInt(document.getElementById('vacQuotaInput').value,10);
@@ -1343,6 +1426,7 @@ function saveSettings(){
     soundOn=document.getElementById('soundSelect').value==='on';try{localStorage.setItem('schichtzeitSound',soundOn?'on':'off');}catch(e){}
     showFerien=document.getElementById('ferienSelect').value==='on';try{localStorage.setItem('schichtzeitFerien',showFerien?'1':'0');}catch(e){}
     userColors=JSON.parse(JSON.stringify(draftColors));try{localStorage.setItem('schichtzeitColors',JSON.stringify(userColors));}catch(e){}
+    setGreet(document.getElementById('greetSelect').value);
     closeSettings();rebuildLegend();updateYearOverview();renderCalendar();
     if(shiftSystem==='custom'&&Object.keys(customPlans).length===0){showToast('Noch kein eigener Plan \u2013 lege jetzt einen an!');setTimeout(openPlanEditor,300);}
 }
@@ -1367,11 +1451,46 @@ function updateClockStatus(){var d=new Date();actualToday=new Date(d.getFullYear
 function syncClock(){updateClockStatus();try{renderCalendar();}catch(e){console.error(e);}}
 function scheduleMinuteTick(){var n=new Date();var ms=(60-n.getSeconds())*1000-n.getMilliseconds();if(ms<50)ms+=60000;setTimeout(function(){syncClock();scheduleMinuteTick();},ms);}
 function calculateEaster(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),dy=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,dy);}
-function getHolidayList(y){var list=[];function add(m,d,n){var dt=new Date(y,m-1,d);list.push({name:n,date:dt,key:y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')});}add(1,1,"Neujahr");add(1,6,"Heilige Drei K\u00F6nige");add(5,1,"Tag der Arbeit");add(8,15,"Mari\u00E4 Himmelfahrt");add(10,3,"Tag der Deutschen Einheit");add(11,1,"Allerheiligen");add(12,25,"1. Weihnachtstag");add(12,26,"2. Weihnachtstag");var ea=calculateEaster(y);function addE(d,n){var dt=new Date(ea);dt.setDate(dt.getDate()+d);add(dt.getMonth()+1,dt.getDate(),n);}addE(-2,"Karfreitag");addE(1,"Ostermontag");addE(39,"Christi Himmelfahrt");addE(50,"Pfingstmontag");addE(60,"Fronleichnam");list.sort(function(a,b){return a.date-b.date;});return list;}
+function getStateCode(){try{return localStorage.getItem('schichtzeitState')||'BY';}catch(e){return 'BY';}}
+function getJSON(k,d){try{var v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:d;}catch(e){return d;}}
+function setJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function getHolidayList(y,all){var list=[];var st=getStateCode();function has(a){return a.indexOf(st)>=0;}
+function add(m,d,n){var dt=new Date(y,m-1,d);list.push({name:n,date:dt,key:y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')});}
+add(1,1,"Neujahr");
+if(has(['BW','BY','ST']))add(1,6,"Heilige Drei K\u00F6nige");
+if(has(['BE','MV']))add(3,8,"Internationaler Frauentag");
+add(5,1,"Tag der Arbeit");
+if(has(['BY','SL']))add(8,15,"Mari\u00E4 Himmelfahrt");
+add(10,3,"Tag der Deutschen Einheit");
+if(has(['BB','MV','SN','ST','TH','NI','HB','HH','SH']))add(10,31,"Reformationstag");
+if(has(['BW','BY','NW','RP','SL']))add(11,1,"Allerheiligen");
+if(has(['SN'])){var bb=new Date(y,10,22);while(bb.getDay()!==3)bb.setDate(bb.getDate()-1);add(bb.getMonth()+1,bb.getDate(),"Bu\u00DF- und Bettag");}
+add(12,25,"1. Weihnachtstag");add(12,26,"2. Weihnachtstag");
+var ea=calculateEaster(y);function addE(d,n){var dt=new Date(ea);dt.setDate(dt.getDate()+d);add(dt.getMonth()+1,dt.getDate(),n);}
+addE(0,"Ostersonntag");addE(-2,"Karfreitag");addE(1,"Ostermontag");addE(39,"Christi Himmelfahrt");addE(49,"Pfingstsonntag");addE(50,"Pfingstmontag");
+if(has(['BW','BY','HE','NW','RP','SL']))addE(60,"Fronleichnam");
+var hid=getJSON('schichtzeitHiddenHolidays',[]);
+list.forEach(function(h){h.hidden=hid.indexOf(h.key)>=0;});
+if(!all)list=list.filter(function(h){return !h.hidden;});
+getJSON('schichtzeitCustomHolidays',[]).forEach(function(c){if(c.key.indexOf(y+'-')===0){var q=c.key.split('-');list.push({name:c.name,date:new Date(+q[0],+q[1]-1,+q[2]),key:c.key,custom:true});}});
+list.sort(function(a,b){return a.date-b.date;});return list;}
+function holidaysChanged(){renderHolidayManager();renderCalendar();updateYearOverview();if(typeof rebuildLegend==='function')rebuildLegend();}
+function setState(v){try{localStorage.setItem('schichtzeitState',v);}catch(e){}holidaysChanged();}
+function hdHide(k){var h=getJSON('schichtzeitHiddenHolidays',[]);if(h.indexOf(k)<0)h.push(k);setJSON('schichtzeitHiddenHolidays',h);holidaysChanged();}
+function hdRestore(k){setJSON('schichtzeitHiddenHolidays',getJSON('schichtzeitHiddenHolidays',[]).filter(function(x){return x!==k;}));holidaysChanged();}
+function hdDelete(k){setJSON('schichtzeitCustomHolidays',getJSON('schichtzeitCustomHolidays',[]).filter(function(x){return x.key!==k;}));holidaysChanged();}
+function addCustomHoliday(){var d=document.getElementById('hdDate').value,n=document.getElementById('hdName').value.trim();
+if(!d||!n){showToast('Bitte Datum und Bezeichnung eingeben');return;}
+var c=getJSON('schichtzeitCustomHolidays',[]);if(c.some(function(x){return x.key===d;})){showToast('F\u00FCr dieses Datum gibt es schon einen eigenen Feiertag');return;}
+c.push({key:d,name:n});setJSON('schichtzeitCustomHolidays',c);document.getElementById('hdName').value='';holidaysChanged();showToast('Feiertag hinzugef\u00FCgt');}
+function renderHolidayManager(){var el=document.getElementById('hdList');if(!el)return;var y=currentDate.getFullYear();
+el.innerHTML=getHolidayList(y,true).map(function(h){var d=h.date;var ds=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.';
+var btn=h.custom?'<button type="button" onclick="hdDelete(\''+h.key+'\')">L\u00F6schen</button>':(h.hidden?'<button type="button" onclick="hdRestore(\''+h.key+'\')">Wiederherstellen</button>':'<button type="button" onclick="hdHide(\''+h.key+'\')">Entfernen</button>');
+return '<div class="hd-row'+(h.hidden?' hd-off':'')+'"><span>'+getHolidayIcon(h.name)+' '+ds+' '+esc(h.name)+(h.custom?' (eigen)':'')+'</span>'+btn+'</div>';}).join('');}
 function getHolidaySet(y){var s=new Set();getHolidayList(y).forEach(function(h){s.add(h.key);});return s;}
-function getHolidayIcon(name){var icons={'Neujahr':'\uD83C\uDF89','Heilige Drei K\u00F6nige':'\uD83D\uDC51','Tag der Arbeit':'\u2692\uFE0F','Mari\u00E4 Himmelfahrt':'\u26EA','Tag der Deutschen Einheit':'\uD83C\uDDE9\uD83C\uDDEA','Allerheiligen':'\uD83D\uDD6F\uFE0F','1. Weihnachtstag':'\uD83C\uDF84','2. Weihnachtstag':'\uD83C\uDF84','Karfreitag':'\u271D\uFE0F','Ostermontag':'\uD83D\uDC23','Christi Himmelfahrt':'\u2601\uFE0F','Pfingstmontag':'\uD83D\uDD4A\uFE0F','Fronleichnam':'\u26EA'};return icons[name]||'\uD83C\uDF89';}
+function getHolidayIcon(name){var icons={'Neujahr':'\uD83C\uDF89','Heilige Drei K\u00F6nige':'\uD83D\uDC51','Tag der Arbeit':'\u2692\uFE0F','Mari\u00E4 Himmelfahrt':'\u26EA','Tag der Deutschen Einheit':'\uD83C\uDDE9\uD83C\uDDEA','Allerheiligen':'\uD83D\uDD6F\uFE0F','1. Weihnachtstag':'\uD83C\uDF84','2. Weihnachtstag':'\uD83C\uDF84','Ostersonntag':'\uD83D\uDC23','Karfreitag':'\u271D\uFE0F','Ostermontag':'\uD83D\uDC23','Christi Himmelfahrt':'\u2601\uFE0F','Pfingstsonntag':'\uD83D\uDD4A\uFE0F','Pfingstmontag':'\uD83D\uDD4A\uFE0F','Fronleichnam':'\u26EA'};return icons[name]||'\uD83C\uDF89';}
 function getHolidayIconMap(y){var map={};getHolidayList(y).forEach(function(h){map[h.key]=getHolidayIcon(h.name);});return map;}
-var FERIEN={2026:[{name:"Winterferien",start:"2026-02-16",end:"2026-02-20"},{name:"Osterferien",start:"2026-03-30",end:"2026-04-10"},{name:"Pfingstferien",start:"2026-05-26",end:"2026-06-05"},{name:"Sommerferien",start:"2026-08-01",end:"2026-09-14"},{name:"Herbstferien",start:"2026-11-02",end:"2026-11-06"},{name:"Weihnachtsferien",start:"2026-12-21",end:"2026-12-31"}],2027:[{name:"Winterferien",start:"2027-02-15",end:"2027-02-19"},{name:"Osterferien",start:"2027-03-22",end:"2027-04-02"},{name:"Pfingstferien",start:"2027-05-18",end:"2027-05-28"},{name:"Sommerferien",start:"2027-08-02",end:"2027-09-13"},{name:"Herbstferien",start:"2027-10-11",end:"2027-10-22"},{name:"Weihnachtsferien",start:"2027-12-24",end:"2028-01-05"}]};
+var FERIEN={2026:[{name:"Winterferien",start:"2026-02-16",end:"2026-02-20"},{name:"Osterferien",start:"2026-03-30",end:"2026-04-10"},{name:"Pfingstferien",start:"2026-05-26",end:"2026-06-05"},{name:"Sommerferien",start:"2026-08-01",end:"2026-09-14"},{name:"Herbstferien",start:"2026-11-02",end:"2026-11-06"},{name:"Weihnachtsferien",start:"2026-12-21",end:"2026-12-31"}],2027:[{name:"Winterferien",start:"2027-02-08",end:"2027-02-12"},{name:"Osterferien",start:"2027-03-22",end:"2027-04-02"},{name:"Pfingstferien",start:"2027-05-18",end:"2027-05-28"},{name:"Sommerferien",start:"2027-08-02",end:"2027-09-13"},{name:"Herbstferien",start:"2027-11-02",end:"2027-11-05"},{name:"Herbstferien",start:"2027-11-17",end:"2027-11-17"},{name:"Weihnachtsferien",start:"2027-12-24",end:"2028-01-07"}]};
 
 function formatDateKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 
@@ -2139,6 +2258,7 @@ function importPlanFromHash(){
 }
 
 function init() {
+    setTimeout(checkHolidayGreeting, 700);
     applyTheme(currentTheme);
     rebuildGroupOptions(false);
     rebuildLegend();
